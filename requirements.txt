@@ -4,5 +4,4 @@ seaborn
 matplotlib
 numpy
 scikit-learn
-ydata-profiling
-streamlit-ydata-profiling
+
