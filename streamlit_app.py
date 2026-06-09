@@ -45,7 +45,7 @@ df = load_data()
 ## Setup
 st.sidebar.title("Medical Insurance Cost 🏥")
 st.sidebar.subheader("Group Members: Aina, Joey, Tony, Yiting")
-page = st.sidebar.selectbox("Select Page", ["Introduction 🏥", "Data Visualization 📊", "Automated Report 📝", "Prediction ⏳"])
+page = st.sidebar.selectbox("Select Page", ["Introduction 🏥", "Data Visualization 📊", "Automated Report 📝", "Prediction ⏳", "Business Analysis 📋"])
 
 st.title("Welcome to Medical Insurance Cost Prediction App")
 
@@ -532,3 +532,130 @@ elif page == "Prediction ⏳":
     st.info("""
     Smoking status has the greatest positive effect on predicted medical costs.
     """)
+
+elif page == "Business Analysis 📋":
+
+    st.subheader("Business Analysis 📋")
+
+    # Page Introduction
+
+    with st.container(border=True):
+        st.markdown("""
+        ### Executive Summary
+
+        Healthcare costs in the United States continue to rise, making it increasingly difficult for individuals and families to anticipate medical insurance expenses. Many consumers purchase insurance without understanding how personal characteristics and lifestyle choices influence their premiums, resulting in limited transparency and financial uncertainty.
+
+        This project analyzes medical insurance data and develops a predictive model that estimates insurance charges based on demographic and health-related factors. The goal is to provide consumers with greater transparency and support more informed financial decisions.
+        """)
+
+    st.divider()
+
+    # ==========================================
+    # Dataset Overview
+    # ==========================================
+
+    st.markdown("### Dataset Overview")
+
+    with st.container(border=True):
+        st.markdown("""
+        The dataset contains **1,338 insurance records** collected from individuals across the United States. Each record includes information commonly used by insurance providers when assessing healthcare risk and determining premiums.
+
+        **Variables Included**
+        - Age
+        - Gender
+        - Body Mass Index (BMI)
+        - Number of Children
+        - Smoking Status
+        - Geographic Region
+        - Insurance Charges
+
+        Together, these variables provide valuable insight into the factors that influence healthcare expenses and insurance pricing.
+        """)
+
+    st.divider()
+
+    # ==========================================
+    # Key Findings
+    # ==========================================
+
+    st.markdown("### Key Findings")
+
+    with st.container(border=True):
+        st.markdown("""
+        #### Smoking Status
+
+        Smoking is the strongest predictor of insurance costs within the dataset. Smokers consistently incur substantially higher insurance charges due to the increased health risks and medical expenses associated with tobacco use.
+        """)
+
+    with st.container(border=True):
+        st.markdown("""
+        #### Body Mass Index (BMI)
+
+        BMI demonstrates a strong positive relationship with insurance costs. Individuals with higher BMI values generally face greater healthcare expenses, particularly when obesity is combined with other risk factors such as smoking.
+        """)
+
+    with st.container(border=True):
+        st.markdown("""
+        #### Age
+
+        Insurance charges tend to increase with age as healthcare utilization and medical risk rise over time. While age is an important factor, individual costs can still vary significantly depending on lifestyle and health conditions.
+        """)
+
+    with st.container(border=True):
+        st.markdown("""
+        #### Geographic Region and Family Size
+
+        Geographic location and the number of dependents contribute to insurance costs, although their influence is less significant than smoking status, BMI, and age.
+        """)
+
+    st.divider()
+
+    # ==========================================
+    # Problem Statement
+    # ==========================================
+
+    st.markdown("### Business Problem")
+
+    with st.container(border=True):
+        st.markdown("""
+        The current medical insurance landscape presents several challenges for consumers:
+
+        - Limited access to personalized insurance cost estimates before purchasing coverage.
+        - Difficulty forecasting future healthcare expenses and planning household budgets.
+        - Low awareness of how lifestyle choices influence insurance premiums.
+        - An information imbalance in which insurers possess advanced pricing models while consumers often lack comparable insights.
+
+        As a result, many families make important healthcare and financial decisions without a clear understanding of their expected insurance costs.
+        """)
+
+    st.divider()
+
+    # ==========================================
+    # Solution
+    # ==========================================
+
+    st.markdown("### Proposed Solution")
+
+    with st.container(border=True):
+        st.markdown("""
+        To address these challenges, we developed an interactive Medical Insurance Cost Prediction application using Streamlit and Linear Regression.
+
+        The application enables users to enter personal information such as age, BMI, smoking status, family size, and geographic region to receive a personalized insurance cost estimate.
+
+        In addition to generating predictions, the application provides educational insights that help users understand the key factors influencing insurance charges and the potential financial impact of lifestyle choices.
+        """)
+
+    st.divider()
+
+    # ==========================================
+    # Business Impact
+    # ==========================================
+
+    st.markdown("### Expected Impact")
+
+    with st.container(border=True):
+        st.markdown("""
+        By transforming historical insurance data into personalized cost predictions, this application promotes greater transparency in healthcare pricing.
+
+        The solution helps consumers better understand insurance costs, improve financial planning, and make more informed healthcare decisions. It also increases awareness of the factors that drive medical expenses, encouraging healthier and more cost-conscious choices.
+        """)
