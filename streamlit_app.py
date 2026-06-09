@@ -9,10 +9,6 @@ import os
 import zipfile
 import io
 
-## import report packages
-from ydata_profiling import ProfileReport
-from streamlit_ydata_profiling import st_profile_report
-
 ## import prediction-related packages
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression
@@ -45,7 +41,7 @@ df = load_data()
 ## Setup
 st.sidebar.title("Medical Insurance Cost 🏥")
 st.sidebar.subheader("Group Members: Aina, Joey, Tony, Yiting")
-page = st.sidebar.selectbox("Select Page", ["Introduction 🏥", "Data Visualization 📊", "Automated Report 📝", "Prediction ⏳", "Business Analysis 📋"])
+page = st.sidebar.selectbox("Select Page", ["Introduction 🏥", "Data Visualization 📊", "Prediction ⏳", "Business Analysis 📋"])
 
 st.title("Welcome to Medical Insurance Cost Prediction App")
 
@@ -282,16 +278,6 @@ elif page == "Automated Report 📝":
         This section generates a comprehensive exploratory data analysis report, providing statistical summaries, variable distributions, correlations, and data quality assessments to support further analysis.
         """)
     
-    ## Generate Automated Report
-    if st.button("Generate Report"):
-        with st.spinner("Generating report..."):
-            profile = ProfileReport(df, title = "Medical Insurance Cost Report", explorative = True, minimal = True)
-            st_profile_report(profile)
-
-        export = profile.to_html()
-        st.download_button(label = "📂 Download Full Report", data = export, file_name = "medical_insurance_cost_report.html", mime = "text/html")
-
-
 elif page == "Prediction ⏳":
     st.subheader("04 Prediction")
 
