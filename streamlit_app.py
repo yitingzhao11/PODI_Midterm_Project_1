@@ -267,16 +267,6 @@ elif page == "Data Visualization 📊":
         st.pyplot(fig_corr)
 
 
-elif page == "Automated Report 📝":
-    st.subheader("03 Automated Report")
-    
-    ## Brief Introduction to the Page Content
-    with st.container(border=True):
-        st.markdown("""
-        ### 📝 Automated Data Profiling
-
-        This section generates a comprehensive exploratory data analysis report, providing statistical summaries, variable distributions, correlations, and data quality assessments to support further analysis.
-        """)
     
 elif page == "Prediction ⏳":
     st.subheader("04 Prediction")
@@ -577,7 +567,7 @@ elif page == "Business Analysis 📋":
         st.markdown("""
         #### Body Mass Index (BMI)
 
-        BMI demonstrates a strong positive relationship with insurance costs. Individuals with higher BMI values generally face greater healthcare expenses, particularly when obesity is combined with other risk factors such as smoking.
+        BMI demonstrates a positive relationship with insurance costs. Individuals with higher BMI values generally face greater healthcare expenses, particularly when obesity is combined with other risk factors such as smoking.
         """)
 
     with st.container(border=True):
